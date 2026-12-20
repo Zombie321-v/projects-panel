@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Projects by 4 SUPS</title>
+<title>Projects by 4 SUPS — Cyber Portfolio</title>
 <meta name="description" content="4 SUPS cyber security awareness portfolio: PixelBoost Pro, Insta Blue Tick, MFC Location and PhishGuard Detector.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫧</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,9 +165,92 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0 50px;color:var(
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* ===== V3 AGENCY UPGRADES ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--red),var(--green));box-shadow:0 0 18px rgba(0,200,255,.8)}
+#loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#04050d;transition:opacity .7s,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-logo{font:800 clamp(34px,7vw,72px) 'Unbounded',sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:-3px 0 0 rgba(255,31,75,.8),3px 0 0 rgba(0,200,255,.8);animation:loaderPulse 1s ease-in-out infinite alternate}
+.loader-sub{margin-top:12px;text-align:center;color:var(--mute);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:11px}
+@keyframes loaderPulse{to{transform:scale(1.045);filter:brightness(1.25)}}
+h1 span{overflow:hidden;animation:heroReveal 1s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2){animation-delay:.14s}
+@keyframes heroReveal{from{opacity:0;transform:translateY(54px) skewY(3deg)}to{opacity:1;transform:none}}
+.live,.sub,.stats{animation:fadeUp .9s .35s cubic-bezier(.2,.8,.2,1) both}
+.sub{animation-delay:.48s}.stats{animation-delay:.6s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.showcase{animation:showcaseIn 1.1s .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes showcaseIn{from{opacity:0;transform:translateY(38px) scale(.965)}to{opacity:1;transform:none}}
+.section-head{max-width:760px;margin:0 0 38px}
+.section-kicker{color:var(--cyan);font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:12px;margin-bottom:14px}
+.section-head h2{font:700 clamp(30px,5vw,58px)/1.05 'Unbounded',sans-serif;letter-spacing:-.03em;color:#fff}
+.section-head p{color:var(--mute);line-height:1.75;margin-top:16px}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.case-btn{margin-top:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:800 13px 'Manrope',sans-serif;padding:12px 18px;border-radius:99px;cursor:pointer;backdrop-filter:blur(10px);transition:transform .3s,background .3s,border-color .3s}
+.case-btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.13);border-color:rgba(0,200,255,.65)}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:20px 0 110px}
+.step{padding:28px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:transform .45s,border-color .45s}
+.step:hover{transform:translateY(-8px);border-color:rgba(0,200,255,.5)}
+.step b{font:800 13px 'Unbounded',sans-serif;color:var(--cyan)}
+.step h3{font:600 21px 'Unbounded',sans-serif;margin:18px 0 10px;color:#fff}
+.step p{color:var(--mute);line-height:1.65;font-size:14px}
+.cta{position:relative;overflow:hidden;border-radius:36px;padding:clamp(34px,6vw,72px);margin-bottom:110px;background:linear-gradient(135deg,rgba(37,99,255,.28),rgba(255,31,75,.18) 55%,rgba(0,230,118,.14));border:1px solid rgba(255,255,255,.16);box-shadow:0 44px 90px -38px rgba(0,0,0,.9)}
+.cta h2{font:800 clamp(30px,5.5vw,64px)/1.05 'Unbounded',sans-serif;max-width:850px;color:#fff}
+.cta p{color:#d6dcff;line-height:1.75;max-width:620px;margin-top:18px}
+.cta a{display:inline-flex;margin-top:30px;padding:16px 26px;border-radius:99px;background:#fff;color:#070a1c;font-weight:800;text-decoration:none;transition:transform .3s}
+.cta a:hover{transform:translateY(-3px) scale(1.02)}
+/* case study modal */
+.modal{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:18px;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.modal.open{visibility:visible;opacity:1}
+.modal-backdrop{position:absolute;inset:0;background:rgba(2,3,10,.78);backdrop-filter:blur(14px)}
+.modal-card{position:relative;width:min(980px,100%);max-height:92vh;overflow:auto;border-radius:32px;background:#090d22;border:1px solid rgba(255,255,255,.16);box-shadow:0 60px 130px -35px rgba(0,0,0,.95);transform:translateY(34px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.modal.open .modal-card{transform:none}
+.modal-hero{position:relative;aspect-ratio:16/8;background:#05060f}
+.modal-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(9,13,34,.96))}
+.modal-title{position:absolute;z-index:2;left:clamp(22px,4vw,44px);bottom:24px;right:70px}
+.modal-title small{color:var(--cyan);font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.modal-title h2{font:800 clamp(30px,5vw,56px)/1.05 'Unbounded',sans-serif;color:#fff;margin-top:8px}
+.modal-close{position:absolute;z-index:3;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(5,6,15,.62);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(10px)}
+.modal-body{padding:clamp(24px,4vw,44px)}
+.modal-body>p{color:#cbd3f5;line-height:1.8;font-size:16px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.case-box{padding:24px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.case-box h3{font:600 16px 'Unbounded',sans-serif;margin-bottom:14px}
+.case-box.red h3{color:#ff7a93}.case-box.green h3{color:#57f2a2}
+.case-box ul{list-style:none;display:grid;gap:10px;color:var(--mute);line-height:1.55;font-size:14px}
+.case-box li::before{content:"› ";color:#fff;font-weight:800}
+.modal-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.modal-actions a{flex:1;min-width:180px;text-align:center;padding:16px 22px;border-radius:99px;color:#fff;text-decoration:none;font-weight:800}
+.modal-actions a:first-child{background:linear-gradient(135deg,#4d8dff,var(--blue))}
+.modal-actions a:last-child{background:linear-gradient(135deg,#ff5c7d,var(--red))}
+body.modal-open{overflow:hidden}
+/* custom cursor: desktop only */
+.cursor-dot,.cursor-ring{position:fixed;z-index:400;left:0;top:0;pointer-events:none;border-radius:50%;display:none}
+@media(hover:hover) and (pointer:fine){
+  .cursor-dot{display:block;width:7px;height:7px;margin:-3.5px;background:#fff;mix-blend-mode:difference}
+  .cursor-ring{display:block;width:38px;height:38px;margin:-19px;border:1.5px solid rgba(255,255,255,.75);mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,background .25s}
+  .cursor-ring.grow{width:68px;height:68px;margin:-34px;background:rgba(255,255,255,.14)}
+}
+.magnetic{will-change:transform}
+.bg{transition:filter 1s ease}
+body[data-accent="1"] .bg{filter:hue-rotate(38deg)}
+body[data-accent="2"] .bg{filter:hue-rotate(-24deg)}
+body[data-accent="3"] .bg{filter:hue-rotate(72deg)}
+@media(max-width:900px){.process{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .process{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}
+  .modal{padding:0}.modal-card{max-height:100dvh;height:100dvh;border-radius:0}
+  .modal-hero{aspect-ratio:16/10}.grid{padding-bottom:80px}
+}
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<div id="loader" aria-hidden="true"><div><div class="loader-logo">4 SUPS</div><div class="loader-sub">Cyber Portfolio</div></div></div>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
 <div class="bg"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <canvas id="fx"></canvas>
 
@@ -206,7 +289,29 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offse
 </header>
 
 <div class="mq"><div id="mq"></div></div>
+<section class="section-head reveal">
+  <div class="section-kicker">Selected Work</div>
+  <h2>Four projects.<br>One warning.</h2>
+  <p>Har project ek alag attack ko samjhata hai — verification scam, camera permission, location tracking, aur phir un sab ko pakarne wala detector. Card par hover karo panel dekhne ke liye, ya case study kholo poori kahani ke liye.</p>
+</section>
 <main class="grid" id="projects"></main>
+
+<section class="section-head reveal">
+  <div class="section-kicker">Our Process</div>
+  <h2>Spot. Simulate.<br>Detect. Defend.</h2>
+</section>
+<section class="process">
+  <article class="step reveal"><b>01</b><h3>Spot</h3><p>Real phishing tricks ko pehchanna — fake offers, urgent messages aur suspicious permissions.</p></article>
+  <article class="step reveal"><b>02</b><h3>Simulate</h3><p>Safe demo pages bana kar dikhana ke attack asal mein lagta kaisa hai.</p></article>
+  <article class="step reveal"><b>03</b><h3>Detect</h3><p>Domain, login form aur risk signals ko scan kar ke phishing page ko flag karna.</p></article>
+  <article class="step reveal"><b>04</b><h3>Defend</h3><p>Har demo ke sath simple defence — taake user agli dafa khud bach sake.</p></article>
+</section>
+
+<section class="cta reveal">
+  <h2>If you think you are safe, think again 💀</h2>
+  <p>Ye portfolio sirf projects ki list nahi hai. Ye ek warning hai: ek click, ek permission, ek fake page — aur data gaya. Pehle socho, phir click karo.</p>
+  <a href="#projects">Projects dobara dekho ↑</a>
+</section>
 <footer id="contact"><span>4 SUPS Studio</span><span>Made by 4SUPS</span></footer>
 </div>
 
@@ -305,6 +410,109 @@ function draw(){
   if(!still)requestAnimationFrame(draw);
 }
 draw();
+
+/* ===== V3: loader, progress, cursor, magnetic, case studies ===== */
+addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),450));
+setTimeout(()=>document.getElementById('loader').classList.add('done'),1800);
+
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  document.getElementById('progress').style.width=(p*100)+'%';
+},{passive:true});
+
+const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target)}}),{threshold:.14});
+$$('.reveal').forEach(el=>revealIO.observe(el));
+
+/* background accent har project ke hisab se */
+const accentIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)document.body.dataset.accent=e.target.dataset.index;
+}),{threshold:.45});
+$$('.card').forEach((c,i)=>{c.dataset.index=i;accentIO.observe(c)});
+
+/* magnetic buttons + custom cursor (desktop) */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const dot=$('.cursor-dot'),ring=$('.cursor-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`});
+  (function cursorLoop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(cursorLoop)})();
+  $$('a,button,.frame,.showcase-frame').forEach(el=>{
+    el.addEventListener('pointerenter',()=>ring.classList.add('grow'));
+    el.addEventListener('pointerleave',()=>ring.classList.remove('grow'));
+  });
+  $$('.pill,.go,.lbl,.case-btn,.cta a').forEach(el=>{
+    el.classList.add('magnetic');
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect();
+      el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`;
+    });
+    el.addEventListener('pointerleave',()=>el.style.transform='');
+  });
+}
+
+const CASES=[
+ {kicker:'Verification Awareness',desc:'Fake blue-tick offers logon ko official verification ka lalach de kar login details mangte hain. Ye demo dikhata hai ke ek professional lagne wala page bhi phishing ho sakta hai.',
+  flags:['Official tick ka wada, lekin domain official nahi','Bohat sasti price aur “limited time” pressure','Username/password ek hi page par manga gaya'],
+  defence:['Verification sirf official app/settings se lo','Domain hamesha check karo, design par bharosa na karo','Password kabhi third-party page par na dalo, 2FA on rakho']},
+ {kicker:'Camera Awareness',desc:'Ek useful lagne wala tool camera permission mangta hai. User allow kar de to privacy khatam. Ye project permission dene se pehle sochne ki aadat sikhata hai.',
+  flags:['Bina wajah camera access manga gaya','“Free premium” jaisa lalach diya gaya','Permission ka purpose clear nahi bataya gaya'],
+  defence:['Sirf trusted sites ko camera allow karo','Browser settings mein camera permissions review karo','Kaam khatam ho to permission revoke kar do']},
+ {kicker:'Location Awareness',desc:'Nearby deals ka lalach de kar exact location li ja sakti hai. Ye demo batata hai ke location data kitna sensitive hota hai aur kese misuse ho sakta hai.',
+  flags:['Deal dekhne ke liye exact location lazmi kar di gayi','Location kyun chahiye, ye clear nahi','Unknown brand, lekin bohat zyada discount'],
+  defence:['Approximate location do, exact sirf jab zaroori ho','Unknown sites ko location permission na do','Phone/browser ki location history aur permissions check karo']},
+ {kicker:'Detect Phishing Pages',desc:'PhishGuard Detector kisi page ke risk signals scan karta hai — suspicious domain, login form aur certificate mismatch — aur user ko pehle hi warn kar deta hai.',
+  flags:['Domain asal brand se milta julta lekin mukhtalif','Login form unknown domain par mojood','SSL/certificate mismatch ya high-risk score'],
+  defence:['Click se pehle URL ko detector se scan karo','High-risk warning aaye to page band kar do','Bookmark se official site kholo, message ke link se nahi']}
+];
+
+const modal=$('#caseModal');
+function openCase(i){
+  const p=PROJECTS[i],c=CASES[i];
+  $('#modalImg').src=p.img1;$('#modalImg').alt=p.title;
+  $('#modalKicker').textContent=c.kicker;
+  $('#modalTitle').textContent=p.title;
+  $('#modalDesc').textContent=c.desc;
+  $('#modalFlags').innerHTML=c.flags.map(x=>`<li>${x}</li>`).join('');
+  $('#modalDefence').innerHTML=c.defence.map(x=>`<li>${x}</li>`).join('');
+  $('#modalPanel').href=p.panel;$('#modalWeb').href=p.web;
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  document.body.classList.add('modal-open');
+  $('.modal-close').focus();
+}
+function closeCase(){
+  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+  document.body.classList.remove('modal-open');
+}
+$$('.card').forEach((card,i)=>{
+  const btn=document.createElement('button');
+  btn.className='case-btn';btn.type='button';btn.textContent='Case Study ↗';
+  btn.addEventListener('click',()=>openCase(i));
+  $('.info > div',card).appendChild(btn);
+  $('.frame',card).addEventListener('dblclick',()=>openCase(i));
+});
+$$('[data-close]').forEach(el=>el.addEventListener('click',closeCase));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCase()});
 </script>
+
+<div class="modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <article class="modal-card">
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt="">
+      <button class="modal-close" data-close aria-label="Close case study">×</button>
+      <div class="modal-title"><small id="modalKicker">Case Study</small><h2 id="modalTitle"></h2></div>
+    </div>
+    <div class="modal-body">
+      <p id="modalDesc"></p>
+      <div class="case-grid">
+        <div class="case-box red"><h3>🚩 Red Flags</h3><ul id="modalFlags"></ul></div>
+        <div class="case-box green"><h3>🛡️ Defence</h3><ul id="modalDefence"></ul></div>
+      </div>
+      <div class="modal-actions">
+        <a id="modalPanel" href="#">Open Panel</a>
+        <a id="modalWeb" href="#">Open Webpage</a>
+      </div>
+    </div>
+  </article>
+</div>
 </body>
 </html>
