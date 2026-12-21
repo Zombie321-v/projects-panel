@@ -502,9 +502,46 @@ html{scrollbar-color:#33322c #0d0d0c}
   .modal-actions a{min-width:100%}
   .faq-item button{padding:22px 2px}
 }
+
+/* ===== Bubble split: Explore morphs into a bubble, then splits in two ===== */
+.act{position:relative;height:64px}
+.go{position:absolute;left:0;top:0;z-index:2}
+.go.pop{animation:bubblePop .75s cubic-bezier(.3,1.4,.4,1) forwards;pointer-events:none}
+@keyframes bubblePop{
+  35%{width:64px;padding:0;gap:0;color:transparent;border-radius:50%;transform:scale(.8,1.15)}
+  60%{width:64px;padding:0;border-radius:50%;color:transparent;transform:scale(1.25,.85);
+      background:radial-gradient(circle at 30% 25%,#f4ffd8,var(--lime) 55%,#7fae1e)}
+  100%{width:64px;padding:0;border-radius:50%;color:transparent;transform:scale(1);
+      background:radial-gradient(circle at 30% 25%,#f4ffd8,var(--lime) 55%,#7fae1e);
+      box-shadow:0 18px 30px -8px rgba(200,245,66,.55),inset 0 -6px 10px rgba(0,0,0,.25)}}
+.go.pop .orb{opacity:0}
+.go.hide{visibility:hidden}
+.split{position:absolute;left:0;top:0;width:100%;height:64px;display:block;visibility:hidden;pointer-events:none}
+.act.open .go{display:block}
+.act.open .split{display:block;visibility:visible;pointer-events:auto;animation:none}
+.goo{position:absolute;inset:0}.blob.m{display:none}
+.blob{position:absolute;left:0;top:0;width:64px;height:64px;border-radius:64px;
+  transition:transform .9s cubic-bezier(.3,1.5,.4,1),width .9s cubic-bezier(.3,1.5,.4,1)}
+.blob.l{background:radial-gradient(circle at 30% 20%,#ffe2d1,var(--orange) 55%,#a83200)}
+.blob.m{background:radial-gradient(circle at 30% 20%,#ffe2d1,var(--orange) 55%,#a83200)}
+.blob.r{background:radial-gradient(circle at 30% 20%,#f4ffd8,var(--lime) 55%,#7fae1e)}
+.split .lbl{position:absolute;top:0;height:64px;flex:none;opacity:0;transform:scale(.4);border-radius:64px;
+  transition:opacity .4s .55s,transform .7s .5s cubic-bezier(.3,1.7,.4,1)}
+.split .lbl.l{left:0;width:calc(50% - 7px);background:var(--orange);color:#fff}
+.split .lbl.r{left:calc(50% + 7px);width:calc(50% - 7px);background:var(--lime);color:#0a0a09}
+.split.single .lbl.r{left:0;width:100%;background:var(--lime);color:#0a0a09}
+.act.open .blob.l{width:calc(50% - 7px)}
+.act.open .blob.r{width:calc(50% - 7px);transform:translateX(calc(100% + 14px))}
+.act.open .blob.m{transform:translateX(118px) scale(.5)}
+.act.open .split.single .blob.r{width:100%;transform:none}
+.act.open .split.single .blob.l,.act.open .split.single .blob.m{opacity:0}
+.act.open .lbl{opacity:1;transform:scale(1)}
+.split .lbl:hover{transform:translateY(-4px) scale(1.03)}
+@media(max-width:520px){.act{flex-direction:row}.go{width:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter></defs></svg>
 <div id="progress"></div>
 <div id="loader" aria-label="Loading. Click to skip."><div class="loader-inner">
 <div class="loader-signature">Made by 4SUPS</div>
@@ -657,7 +694,7 @@ const PROJECTS=[
 {title:'MFC Location',desc:'Users are shown food deals near them. When they allow location access, their exact location is taken.',
  img1:'images/project3-a.webp',img2:'images/project3-b.webp',panel:'#',web:'#',tags:['Location awareness','Simulation']},
 {title:'PhishGuard Detector',desc:'This tool checks a page before you trust it. It looks for fake domains, login forms, and other danger signs.',
- img1:'images/project4-a.webp',img2:'images/project4-b.webp',panel:'#',web:'#',tags:['Detect phishing pages','Defence']}
+ img1:'images/project4-a.webp',img2:'images/project4-b.webp',single:true,web:'https://phishguard-delta-peach.vercel.app/',tags:['Detect phishing pages','Defence']}
 ];
 /* ===================== EDIT END ===================== */
 
@@ -674,7 +711,9 @@ PROJECTS.forEach(p=>{
   <div class="tags">${p.tags.map(t=>`<i>${t}</i>`).join('')}</div></div>
   <div class="info"><div><h2>${p.title}</h2><p>${p.desc}</p></div>
   <div class="act"><button class="go">Explore<span class="orb">${arrow}</span></button>
-  <div class="split"><a class="lbl l" href="${p.panel}">${iPanel}Panel</a><a class="lbl r" href="${p.web}">${iWeb}Webpage</a></div>
+  <div class="split${p.single?' single':''}"><div class="goo"><div class="blob l"></div><div class="blob m"></div><div class="blob r"></div></div>${p.single
+      ?`<a class="lbl r" href="${p.web}" target="_blank" rel="noopener">${iWeb}Open Website</a>`
+      :`<a class="lbl l" href="${p.web}" target="_blank" rel="noopener">${iWeb}Webpage</a><a class="lbl r" href="${p.panel}" target="_blank" rel="noopener">${iPanel}Panel</a>`}</div>
   </div></div></article>`);
 });
 
@@ -710,13 +749,24 @@ $$('.frame').forEach(f=>{
   f.addEventListener('click',()=>{if(touch)f.classList.toggle('alt')});
 });
 
+function closeSplits(){
+  $$('.act.open').forEach(a=>{
+    a.classList.remove('open');
+    const g=$('.go',a);g.classList.remove('pop','hide');
+  });
+}
 $$('.go').forEach(b=>b.addEventListener('click',e=>{
   e.stopPropagation();
-  $$('.act.open').forEach(a=>a.classList.remove('open'));
-  b.parentElement.classList.add('open');
+  closeSplits();
+  const act=b.parentElement;
+  b.classList.add('pop');               /* Explore shrinks into a bubble */
+  setTimeout(()=>{                       /* then the bubble splits in two */
+    act.classList.add('open');
+    b.classList.add('hide');
+  },620);
 }));
-document.addEventListener('click',e=>{if(!e.target.closest('.split'))$$('.act.open').forEach(a=>a.classList.remove('open'))});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.act.open').forEach(a=>a.classList.remove('open'))});
+document.addEventListener('click',e=>{if(!e.target.closest('.split'))closeSplits()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSplits()});
 
 setInterval(()=>{$('#clock').textContent='Live  '+new Date().toLocaleTimeString('en-GB')},1000);
 
@@ -809,7 +859,9 @@ function openCase(i){
   $('#modalDesc').textContent=c.desc;
   $('#modalFlags').innerHTML=c.flags.map(x=>`<li>${x}</li>`).join('');
   $('#modalDefence').innerHTML=c.defence.map(x=>`<li>${x}</li>`).join('');
-  $('#modalPanel').href=p.panel;$('#modalWeb').href=p.web;
+  $('#modalPanel').style.display=p.single?'none':'';
+  $('#modalWeb').textContent=p.single?'Open Website':'Open Webpage';
+  $('#modalPanel').href=p.panel||'#';$('#modalWeb').href=p.web;
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');
   document.body.classList.add('modal-open');
   $('.modal-close').focus();
@@ -935,8 +987,8 @@ document.addEventListener('keydown',event=>{
         <div class="case-box green"><h3>🛡️ Defence</h3><ul id="modalDefence"></ul></div>
       </div>
       <div class="modal-actions">
-        <a id="modalPanel" href="#">Open Panel</a>
-        <a id="modalWeb" href="#">Open Webpage</a>
+        <a id="modalWeb" href="#" target="_blank" rel="noopener">Open Webpage</a>
+        <a id="modalPanel" href="#" target="_blank" rel="noopener">Open Panel</a>
       </div>
     </div>
   </article>
