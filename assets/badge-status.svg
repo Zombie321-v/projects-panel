@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="28" role="img" aria-label="Status Live">
+<rect width="132" height="28" fill="#22a35a"/>
+<circle cx="20" cy="14" r="5" fill="#ffffff"/>
+<text x="76" y="18.5" fill="#ffffff" font-family="Verdana,Geneva,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" text-anchor="middle">STATUS · LIVE</text>
+</svg>
