@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<path d='M50 5 85 17v29c0 23-15 38-35 49C30 84 15 69 15 46V17Z' fill='none' stroke='#141414' stroke-width='7' stroke-linejoin='round'/>
+<path d='M27 50Q50 31 73 50Q50 69 27 50Z' fill='none' stroke='#e63b2e' stroke-width='6' stroke-linejoin='round'/>
+<circle cx='50' cy='50' r='8.5' fill='#e63b2e'/>
+<path d='M50 12v10M24 24l7 7M76 24l-7 7' stroke='#141414' stroke-width='5' stroke-linecap='round'/>
+<circle cx='50' cy='12' r='4' fill='#e63b2e'/><circle cx='24' cy='24' r='4' fill='#141414'/><circle cx='76' cy='24' r='4' fill='#141414'/>
+</svg>
