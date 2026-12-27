@@ -319,7 +319,7 @@ exactly the moment to remember it — and close the page.
 
 ### 4 SUPS
 
-**Abuzar · Mujahid · Hamza · Saad**
+**Mohsin · Aryan · Mudassar · Jaffar**
 
 *Four members. Four projects. One warning.*
 
