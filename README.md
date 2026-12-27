@@ -253,7 +253,7 @@ No frameworks. No dependencies to install. Open the file and it runs.
 
 ```bash
 # clone your copy of the repository
-git clone <your-repo-url>
+git clone <https://github.com/Zombie321-v/projects-panel/tree/main>
 cd <your-repo>
 
 # open it — that is the whole setup
@@ -307,7 +307,7 @@ exactly the moment to remember it — and close the page.
 - [x] Three phishing-awareness simulators with panels
 - [x] PhishGuard Detector live on Vercel
 - [x] Premium motion portfolio, indexed on Google
-- [ ] PhishGuard V3 — behaviour-based detection engine
+- [x] PhishGuard V3 — behaviour-based detection engine
 - [ ] Rank at the top for the search **"4 sups"**
 - [ ] More trap mediums beyond web pages
 
